@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXT SERVER – Minecraft Server</title>
+<meta name="description" content="Play, build, and compete in an exciting Minecraft world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--card:#141821;--line:#262c3a;--tx:#fff;--mut:#9aa3b5;--o:#ff9d1c;--y:#ffd23f;--g:linear-gradient(90deg,#ff7a00,#ffd23f)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+.px{font-family:'Press Start 2P',monospace}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#0b0d12e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-size:15px}
+.links{display:flex;gap:26px;align-items:center}
+.links a.nl{color:var(--mut);font-weight:600;position:relative;transition:.2s}
+.links a.nl:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--g);transition:.25s}
+.links a.nl:hover{color:#fff}.links a.nl:hover:after{width:100%}
+.btn{border:0;cursor:pointer;font:700 14px Inter;padding:10px 20px;border-radius:10px;color:#1a1100;background:var(--g);transition:transform .15s,box-shadow .2s;display:inline-block}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #ff9d1c55}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#1c2230;color:#fff;border:1px solid var(--line)}
+#burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+#banner{margin-top:62px;position:relative;height:clamp(180px,34vw,380px);background:#0b0d12 center/cover no-repeat;overflow:hidden}
+#banner svg{width:100%;height:100%;display:block}
+#banner:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg))}
+#bannerEdit{position:absolute;right:14px;top:14px;z-index:2;font-size:12px;padding:7px 12px}
+.hero{text-align:center;padding:36px 0 30px}
+.hero h1{font-size:clamp(26px,6vw,52px);line-height:1.3;margin-bottom:14px}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto 20px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.badge{font:700 11px 'Press Start 2P';padding:8px 11px;border-radius:999px;border:2px solid;letter-spacing:.5px}
+.b-blue{color:#5aa9ff;border-color:#5aa9ff;background:#5aa9ff1a}.b-green{color:#4ade80;border-color:#4ade80;background:#4ade801a}.b-purple{color:#c084fc;border-color:#c084fc;background:#c084fc1a}.b-orange{color:#ffb347;border-color:#ffb347;background:#ffb3471a}.b-red{color:#ff6b6b;border-color:#ff6b6b;background:#ff6b6b1a}
+.ip{display:inline-flex;align-items:center;gap:12px;margin-top:22px;background:var(--card);border:1px solid var(--line);padding:8px 8px 8px 18px;border-radius:12px}
+.ip code{font:600 16px monospace;color:var(--y)}
+section{padding:54px 0}
+h2.t{font-size:clamp(15px,3vw,22px);margin-bottom:26px;text-align:center}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
+.srv{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;transition:.25s}
+.srv:hover,.cc:hover{transform:translateY(-3px);border-color:var(--o);box-shadow:0 10px 30px #ff9d1c22}
+.srv img,.logoph{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;image-rendering:pixelated;background:#222}
+.srv .mid{flex:1;min-width:0}.srv h3{font-size:20px;margin-bottom:8px}.srv .badges{justify-content:flex-start}
+.st{text-align:center;min-width:110px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#22c55e;animation:pulse 1.8s infinite}
+.dot.off{background:#ef4444;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #22c55eaa}70%{box-shadow:0 0 0 9px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+.st b{display:block;font-size:13px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;transition:.25s;border-top:3px solid var(--ac,var(--o))}
+.cc .ic{font-size:34px;margin-bottom:6px}.cc h3{margin-bottom:6px}.cc p{color:var(--mut);font-size:14px;margin-bottom:16px}
+.cc .btn{background:var(--ac,var(--o));color:#fff}
+.center{text-align:center}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:40px 0 24px;background:#080a0e}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.fg h4{margin-bottom:10px;font-size:14px}.fg a{display:block;color:var(--mut);font-size:14px;padding:2px 0}.fg a:hover{color:var(--y)}
+.fg p{color:var(--mut);font-size:14px;margin-top:10px}
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:13px;align-items:center}
+.modal{position:fixed;inset:0;background:#000b;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;width:100%;max-width:440px;max-height:88vh;overflow:auto;animation:pop .25s}
+.box.wide{max-width:640px}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+.box h3{margin-bottom:14px}.x{float:right;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+input{width:100%;background:#0d1017;border:1px solid var(--line);color:#fff;padding:11px 12px;border-radius:9px;margin-bottom:10px;font:15px Inter}
+input:focus{outline:2px solid var(--o);border-color:transparent}
+.msg{font-size:13px;margin:4px 0 12px;min-height:18px}.msg.err{color:#ff7b7b}.msg.ok{color:#4ade80}
+.sw{color:var(--mut);font-size:14px;margin-top:12px;text-align:center}.sw a{color:var(--y);cursor:pointer}
+.rm h4{color:var(--y);margin:16px 0 6px}.rm li,.rm p{color:#cdd3e0;font-size:15px;margin-left:0}.rm ul{padding-left:20px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:#16a34a;color:#fff;padding:11px 20px;border-radius:10px;font-weight:600;z-index:200;transition:.3s;opacity:0}
+#toast.show{transform:translate(-50%,0);opacity:1}#toast.bad{background:#dc2626}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid #0004;border-top-color:#000;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:760px){#burger{display:block}.links{position:absolute;top:62px;left:0;right:0;flex-direction:column;background:#0b0d12;padding:0 20px;gap:0;max-height:0;overflow:hidden;transition:max-height .3s}.links.open{max-height:380px;padding:14px 20px;gap:14px;border-bottom:1px solid var(--line)}
+.srv{flex-wrap:wrap}.srv .mid{flex-basis:calc(100% - 100px)}.st{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left}.st b{margin:0}.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#home" class="logo px grad" id="brand"></a>
+<button id="burger" aria-label="Menu">☰</button>
+<div class="links" id="links"></div>
+</div></nav>
+
+<header id="home">
+<div id="banner"></div>
+<div class="wrap hero">
+<h1 class="px grad" id="h1"></h1><p id="desc"></p>
+<div class="badges" id="heroBadges"></div>
+<div class="ip"><code id="ipTxt"></code><button class="btn" id="copyIp">Copy IP</button></div>
+</div>
+</header>
+
+<main class="wrap">
+<section id="servers" class="reveal"><h2 class="t px grad">SERVER LIST</h2><div id="serverList"></div></section>
+<section id="community" class="reveal"><h2 class="t px grad">COMMUNITY</h2><div class="grid" id="commList"></div></section>
+<section id="creators" class="reveal"><h2 class="t px grad">CREATORS</h2><div class="grid" id="creatorList"></div></section>
+<section class="center reveal"><button class="btn px" style="font-size:14px;padding:18px 30px" id="readme">READ ME</button></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><div class="logo px grad" id="fBrand"></div><p id="fDesc"></p></div>
+<div><h4>Quick Links</h4><div id="fLinks"></div></div>
+<div><h4>Follow Us</h4><div id="fSocial"></div></div>
+</div>
+<div class="copy"><span id="copyr"></span><span>Designed &amp; Developed with ❤️</span><button class="btn ghost" onclick="scrollTo({top:0})">↑ Back to Top</button></div>
+</div></footer>
+
+<div class="modal" id="authM"><div class="box"><button class="x" data-close>×</button>
+<div id="authIn"><h3 id="authTitle"></h3>
+<form id="authF" novalidate>
+<input id="fUser" placeholder="Username" autocomplete="username" maxlength="16">
+<input id="fEmail" type="email" placeholder="Email address" autocomplete="email">
+<input id="fPass" type="password" placeholder="Password" autocomplete="new-password">
+<input id="fPass2" type="password" placeholder="Confirm password" autocomplete="new-password">
+<div class="msg" id="authMsg" role="alert"></div>
+<button class="btn" style="width:100%" id="authBtn"></button></form>
+<div class="sw" id="authSw"></div></div>
+<div id="authOut" style="display:none;text-align:center"><h3>Welcome, <span id="who"></span>!</h3><p style="color:var(--mut);margin-bottom:16px">You are logged in.</p><button class="btn" id="logoutBtn">Log out</button></div>
+</div></div>
+<div class="modal" id="rmM"><div class="box wide rm"><button class="x" data-close>×</button><h3 class="px grad" style="font-size:16px">READ ME</h3><div id="rmBody"></div></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="bannerFile" accept="image/*" hidden>
+
+<script>
+/* =====================================================================
+   CONFIG — edit everything here. No other code needs to change.
+   ===================================================================== */
+const CONFIG = {
+  name: "AXT SERVER",
+  tagline: "Play, build, and compete in an exciting Minecraft world. Join the adventure today!",
+  footerDesc: "AXT SERVER is a Java survival SMP community. Build, explore and compete with friends.",
+  mainIp: "play.axtserver.net",
+  bannerImage: "",            // URL or path of your banner, e.g. "images/banner.jpg". Empty = built-in pixel landscape
+  allowBannerUpload: true,    // shows a "Change banner" button (saved in this browser only); set false for public visitors
+  heroBadges: [["JAVA","blue"],["SURVIVAL","green"],["SMP","purple"]],  // colors: blue green purple orange red
+  nav: [["Home","#home"],["Servers","#servers"],["Community","#community"],["Creators","#creators"]],
+  servers: [   // add / remove / duplicate freely. logo: image URL or "" for default
+    {name:"AXT Survival SMP", ip:"play.axtserver.net", logo:"", categories:[["JAVA","blue"],["SURVIVAL","green"],["SMP","purple"]], online:true},
+    {name:"AXT Lifesteal", ip:"life.axtserver.net", logo:"", categories:[["JAVA","blue"],["LIFESTEAL","red"]], online:true},
+    {name:"AXT Skyblock", ip:"sky.axtserver.net", logo:"", categories:[["JAVA","blue"],["SKYBLOCK","orange"]], online:false}
+  ],
+  community: [ // more cards can be added
+    {icon:"💬", name:"AXT Discord", desc:"Chat with players, get support and join events.", button:"Join Discord", url:"https://discord.gg/YOUR-INVITE", color:"#5865F2"}
+  ],
+  creators: [  // more creators/platforms can be added
+    {icon:"▶️", platform:"YouTube", name:"@AXTServer", desc:"Gameplay, trailers and tutorials.", url:"https://youtube.com/@YOUR-CHANNEL", color:"#ff0033"},
+    {icon:"📸", platform:"Instagram", name:"@axtserver", desc:"Screenshots, news and behind the scenes.", url:"https://instagram.com/YOUR-HANDLE", color:"#d6249f"}
+  ],
+  readme: [    // [heading, text or [list items]]
+    ["About", "AXT SERVER is a community Java Edition survival SMP."],
+    ["Rules", ["Be respectful to every player.","No cheating, x-ray or exploits.","No griefing or stealing.","No spam or advertising."]],
+    ["How to Join", ["Open Minecraft Java Edition.","Go to Multiplayer → Add Server.","Paste the server IP and press Join."]],
+    ["Announcements", "Write your latest news here."]
+  ],
+  /* AUTH: real accounts via Firebase Authentication (free). Setup:
+     1) console.firebase.google.com → create project → Build → Authentication → enable Email/Password
+     2) Project settings → Your apps → Web app → copy the config below
+     3) Authentication → Settings → Authorized domains → add your website domain
+     Passwords are hashed and stored by Firebase; this site never sees or stores them. */
+  firebase: { apiKey:"", authDomain:"", projectId:"", appId:"" }
+};
+
+/* ============================ APP CODE ============================ */
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^(https?:\/\/|images\/|\.\/|\/)/.test(u)?u:"#";
+function toast(t,bad){const e=$("#toast");e.textContent=t;e.className="show"+(bad?" bad":"");clearTimeout(toast.t);toast.t=setTimeout(()=>e.className="",2600)}
+const badge=([t,c])=>`<span class="badge b-${esc(c)}">${esc(t)}</span>`;
+async function copy(txt,label){try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){toast("Copy failed – IP: "+txt,1);a.remove();return}a.remove()}toast("✔ "+(label||"IP")+" copied: "+txt)}
+
+function render(){
+ document.title=CONFIG.name+" – Minecraft Server";
+ $("#brand").textContent=$("#fBrand").textContent=$("#h1").textContent=CONFIG.name;
+ $("#desc").textContent=CONFIG.tagline;$("#fDesc").textContent=CONFIG.footerDesc;
+ $("#ipTxt").textContent=CONFIG.mainIp;
+ $("#heroBadges").innerHTML=CONFIG.heroBadges.map(badge).join("");
+ $("#links").innerHTML=CONFIG.nav.map(([n,h])=>`<a class="nl" href="${esc(h)}">${esc(n)}</a>`).join("")+`<button class="btn" id="signBtn">Sign Up</button>`;
+ $("#fLinks").innerHTML=CONFIG.nav.map(([n,h])=>`<a href="${esc(h)}">${esc(n)}</a>`).join("");
+ $("#fSocial").innerHTML=CONFIG.community.map(c=>`<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>`).join("")+CONFIG.creators.map(c=>`<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.platform)}</a>`).join("");
+ $("#copyr").textContent="© 2026 "+CONFIG.name+". All Rights Reserved.";
+ $("#serverList").innerHTML=CONFIG.servers.map((s,i)=>`<article class="srv reveal">${s.logo?`<img src="${safeUrl(s.logo)}" alt="${esc(s.name)} logo" loading="lazy">`:`<div class="logoph px" style="display:grid;place-items:center;font-size:24px;color:var(--o)">${esc(s.name[0])}</div>`}
+  <div class="mid"><h3>${esc(s.name)}</h3><div class="badges">${s.categories.map(badge).join("")}</div></div>
+  <div class="st"><b><span class="dot ${s.online?"":"off"}"></span>${s.online?"Online":"Offline"}</b><button class="btn" data-join="${i}">JOIN</button></div></article>`).join("");
+ $("#commList").innerHTML=CONFIG.community.map(c=>`<div class="cc" style="--ac:${esc(c.color)}"><div class="ic">${esc(c.icon)}</div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><a class="btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.button)}</a></div>`).join("");
+ $("#creatorList").innerHTML=CONFIG.creators.map(c=>`<div class="cc" style="--ac:${esc(c.color)}"><div class="ic">${esc(c.icon)}</div><h3>${esc(c.platform)}</h3><p><b>${esc(c.name)}</b><br>${esc(c.desc||"")}</p><a class="btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener">Visit Profile</a></div>`).join("");
+ $("#rmBody").innerHTML=CONFIG.readme.map(([h,b])=>`<h4>${esc(h)}</h4>`+(Array.isArray(b)?`<ul>${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>${esc(b)}</p>`)).join("");
+ $("#bannerEdit")?.remove();
+}
+function banner(){
+ const b=$("#banner");let img=CONFIG.bannerImage;try{img=localStorage.getItem("axt_banner")||img}catch(e){}
+ if(img){b.style.backgroundImage=`url("${img.replace(/"/g,"%22")}")`;b.innerHTML=""}
+ else b.innerHTML=`<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a5c"/><stop offset=".7" stop-color="#ff8a3d"/></linearGradient></defs><rect width="800" height="300" fill="url(#sk)"/><rect x="600" y="50" width="44" height="44" fill="#ffe08a"/><path d="M0 200h60v-30h60v-40h80v30h60v-60h80v40h70v-20h90v50h60v-30h80v40h60v-50h100v120H0z" fill="#3b4a6b"/><path d="M0 250h100v-25h80v15h120v-30h100v20h140v-25h120v25h140v80H0z" fill="#2f7d32"/><rect y="262" width="800" height="40" fill="#5b3a1e"/><g fill="#6b4423"><rect x="120" y="205" width="14" height="45"/><rect x="450" y="200" width="14" height="50"/></g><g fill="#1f6b2a"><rect x="98" y="170" width="58" height="40"/><rect x="428" y="165" width="58" height="40"/></g><g fill="#caa86a"><rect x="300" y="215" width="70" height="35"/></g><rect x="296" y="205" width="78" height="12" fill="#8a3b2b"/></svg>`;
+ if(CONFIG.allowBannerUpload){const e=document.createElement("button");e.id="bannerEdit";e.className="btn ghost";e.textContent="📷 Change banner";e.onclick=()=>$("#bannerFile").click();b.appendChild(e)}
+}
+$("#bannerFile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3e6)return toast("Image too large (max 3 MB)",1);const r=new FileReader();r.onload=()=>{try{localStorage.setItem("axt_banner",r.result);banner();toast("Banner updated")}catch(x){toast("Could not save banner",1)}};r.readAsDataURL(f)};
+
+/* events */
+document.addEventListener("click",e=>{
+ const t=e.target;
+ if(t.id==="burger")$("#links").classList.toggle("open");
+ else if(t.closest(".links a"))$("#links").classList.remove("open");
+ if(t.id==="copyIp")copy(CONFIG.mainIp);
+ if(t.dataset.join!==undefined){const s=CONFIG.servers[t.dataset.join];s.online?copy(s.ip,"IP for "+s.name):toast(s.name+" is offline. IP: "+s.ip,1)}
+ if(t.id==="signBtn")openAuth();
+ if(t.id==="readme")$("#rmM").classList.add("open");
+ if(t.dataset.close!==undefined||t.classList.contains("modal"))document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))});
+
+/* ---------- Auth (Firebase) ---------- */
+let mode="signup",fb=null,authReady=false;
+const FBV="10.12.2";
+function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function initAuth(){
+ const c=CONFIG.firebase;if(!c.apiKey||!c.projectId)return;
+ try{
+  await loadScript(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app-compat.js`);
+  await loadScript(`https://www.gstatic.com/firebasejs/${FBV}/firebase-auth-compat.js`);
+  firebase.initializeApp(c);fb=firebase.auth();authReady=true;
+  fb.onAuthStateChanged(u=>{const b=$("#signBtn");b.textContent=u?(u.displayName||"Account"):"Sign Up";if(u)$("#who").textContent=u.displayName||u.email;
+   $("#authIn").style.display=u?"none":"block";$("#authOut").style.display=u?"block":"none"});
+ }catch(e){toast("Could not load authentication service",1)}
+}
+function setMode(m){mode=m;const su=m==="signup";
+ $("#authTitle").textContent=su?"Create Account":"Log In";$("#authBtn").textContent=su?"Create Account":"Log In";
+ $("#fUser").style.display=$("#fPass2").style.display=su?"block":"none";
+ $("#fPass").autocomplete=su?"new-password":"current-password";
+ $("#authSw").innerHTML=su?`Already have an account? <a id="sw">Log in</a>`:`New here? <a id="sw">Sign up</a>`;
+ $("#sw").onclick=()=>setMode(su?"login":"signup");msg("");}
+function msg(t,ok){const m=$("#authMsg");m.textContent=t;m.className="msg "+(t?(ok?"ok":"err"):"")}
+function openAuth(){$("#authM").classList.add("open");setMode(mode);
+ if(!authReady)msg("Authentication is not configured yet. Add your Firebase keys in CONFIG.firebase (see comments in the code).")}
+$("#authF").onsubmit=async e=>{
+ e.preventDefault();if(!authReady)return msg("Authentication is not configured yet. Add your Firebase keys in CONFIG.firebase.");
+ const u=$("#fUser").value.trim(),m=$("#fEmail").value.trim(),p=$("#fPass").value,p2=$("#fPass2").value,su=mode==="signup";
+ if(su&&!/^[A-Za-z0-9_]{3,16}$/.test(u))return msg("Username: 3–16 letters, numbers or underscore.");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return msg("Enter a valid email address.");
+ if(p.length<8)return msg("Password must be at least 8 characters.");
+ if(su&&!(/[A-Za-z]/.test(p)&&/\d/.test(p)))return msg("Password needs letters and numbers.");
+ if(su&&p!==p2)return msg("Passwords do not match.");
+ const b=$("#authBtn"),old=b.textContent;b.disabled=true;b.innerHTML='<span class="spin"></span>Please wait';
+ try{
+  if(su){const c=await fb.createUserWithEmailAndPassword(m,p);await c.user.updateProfile({displayName:u});$("#who").textContent=u;$("#signBtn").textContent=u;toast("Account created!")}
+  else{await fb.signInWithEmailAndPassword(m,p);toast("Logged in!")}
+  $("#authF").reset();msg("");
+ }catch(err){const map={"auth/email-already-in-use":"That email is already registered.","auth/invalid-credential":"Incorrect email or password.","auth/wrong-password":"Incorrect email or password.","auth/user-not-found":"Incorrect email or password.","auth/weak-password":"Password is too weak.","auth/too-many-requests":"Too many attempts. Try again later.","auth/network-request-failed":"Network error. Check your connection.","auth/unauthorized-domain":"This domain is not authorized in Firebase."};msg(map[err.code]||"Something went wrong. Please try again.")}
+ b.disabled=false;b.textContent=old;
+};
+$("#logoutBtn").onclick=async()=>{await fb.signOut();toast("Logged out");$("#authM").classList.remove("open")};
+
+/* scroll reveal */
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll(".reveal").forEach(e=>io.observe(e))}
+render();banner();reveal();initAuth();
+</script>
+</body>
+</html>
