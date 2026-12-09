@@ -6,7 +6,7 @@ const CONFIG = {
   shortName: "AXT.",          // short logo text in the navbar
   tagline: "Play, build, and compete in an exciting Minecraft world. Join the adventure today!",
   footerDesc: "AXT SERVER is a Java survival SMP community. Build, explore and compete with friends.",
-  bannerImage: "banner.jpg",   // path or URL of your banner image
+  bannerImage: "images/banner.jpg",   // path or URL of your banner image
   nav: [["Home","#home"],["Servers","#servers"],["Community","#community"],["Creators","#creators"]],
   servers: [   // add / remove / duplicate freely. logo: image URL or "" | port: number, or "" to hide it | edition: "Java" or "Bedrock"
     {name:"AXT Survival SMP", ip:"play.axtserver.net", logo:"", port:25565, edition:"Java", categories:[["JAVA","blue"],["SURVIVAL","green"],["SMP","purple"]], online:true},
